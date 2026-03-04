@@ -1,11 +1,91 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import BlogPostCard from '../components/BlogPostCard.astro';
+import FeaturedCarousel from '../components/FeaturedCarousel.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getCollection } from 'astro:content';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const posts = await getCollection('blog');
+const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 ---
 
 <Layout>
-	<Welcome />
+	<div class="home-content">
+		<div class="container">
+			<FeaturedCarousel posts={sortedPosts} />
+
+			<div class="blog-wrapper">
+				<div class="blog-main">
+					<h2 class="blog-heading">Recent Posts</h2>
+					<div class="posts-grid">
+						{sortedPosts.map((post) => (
+							<BlogPostCard
+								id={post.slug}
+								title={post.data.title}
+								description={post.data.description}
+								author={post.data.author}
+								date={post.data.date.toISOString().split('T')[0]}
+								image={post.data.image}
+							/>
+						))}
+					</div>
+				</div>
+
+				<Sidebar posts={sortedPosts} />
+			</div>
+		</div>
+	</div>
 </Layout>
+
+<style>
+	.home-content {
+		padding: 2rem 0;
+		background: var(--color-body);
+	}
+
+	.blog-heading {
+		font-size: 1.8rem;
+		margin: 2rem 0 1.5rem 0;
+		color: var(--color-text-dark);
+	}
+
+	.blog-wrapper {
+		display: grid;
+		grid-template-columns: 2fr 1fr;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.posts-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+
+	@media (max-width: 1024px) {
+		.blog-wrapper {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.posts-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 768px) {
+		.home-content {
+			padding: 1rem 0;
+		}
+
+		.blog-heading {
+			font-size: 1.5rem;
+			margin: 1rem 0 1rem 0;
+		}
+
+		.posts-grid {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+	}
+</style>
