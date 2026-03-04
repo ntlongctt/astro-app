@@ -1,0 +1,82 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BlogPostCard from '../../components/BlogPostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+
+// Sort posts by date (newest first)
+const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+---
+
+<Layout>
+  <div class="blog-container">
+    <header class="blog-header">
+      <h1 class="blog-title">Blog</h1>
+      <p class="blog-subtitle">Insights, stories, and thoughts about web development</p>
+    </header>
+
+    <div class="blog-grid">
+      {sortedPosts.map((post) => (
+        <BlogPostCard
+          id={post.slug}
+          title={post.data.title}
+          description={post.data.description}
+          author={post.data.author}
+          date={post.data.date.toISOString().split('T')[0]}
+          image={post.data.image}
+        />
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .blog-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .blog-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .blog-title {
+    font-size: 3rem;
+    margin: 0 0 0.5rem 0;
+    color: #1a1a1a;
+  }
+
+  .blog-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin: 0;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .blog-container {
+      padding: 1rem;
+    }
+
+    .blog-title {
+      font-size: 2rem;
+    }
+
+    .blog-subtitle {
+      font-size: 1rem;
+    }
+
+    .blog-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

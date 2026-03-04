@@ -1,0 +1,156 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  author?: string;
+  date?: string;
+  image?: string;
+}
+
+const { title, description, author, date, image } = Astro.props;
+---
+
+<Layout>
+  <article class="blog-article">
+    {image && (
+      <img src={image} alt={title} class="blog-article-image" />
+    )}
+    
+    <div class="blog-article-header">
+      <h1 class="blog-article-title">{title}</h1>
+      
+      <div class="blog-article-meta">
+        {author && <span class="blog-meta-author">By {author}</span>}
+        {date && <span class="blog-meta-date">{new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>}
+      </div>
+      
+      {description && <p class="blog-article-description">{description}</p>}
+    </div>
+
+    <div class="blog-article-content">
+      <slot />
+    </div>
+
+    <div class="blog-article-footer">
+      <a href="/blog" class="back-link">← Back to Blog</a>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .blog-article {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .blog-article-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .blog-article-header {
+    margin-bottom: 2rem;
+  }
+
+  .blog-article-title {
+    font-size: 2.5rem;
+    margin: 0 0 1rem 0;
+    color: #1a1a1a;
+    line-height: 1.2;
+  }
+
+  .blog-article-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .blog-meta-author,
+  .blog-meta-date {
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  .blog-meta-author::before {
+    content: '👤 ';
+  }
+
+  .blog-meta-date::before {
+    content: '📅 ';
+  }
+
+  .blog-article-description {
+    font-size: 1.1rem;
+    color: #555;
+    margin: 0;
+  }
+
+  .blog-article-content {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 3rem;
+  }
+
+  .blog-article-content :global(h2) {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    color: #1a1a1a;
+  }
+
+  .blog-article-content :global(p) {
+    margin-bottom: 1rem;
+  }
+
+  .blog-article-content :global(ul),
+  .blog-article-content :global(ol) {
+    margin: 1rem 0 1rem 2rem;
+  }
+
+  .blog-article-content :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .blog-article-footer {
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+  }
+
+  .back-link {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  .back-link:hover {
+    color: #0052a3;
+  }
+
+  @media (max-width: 768px) {
+    .blog-article {
+      padding: 1rem;
+    }
+
+    .blog-article-image {
+      height: 250px;
+      margin-bottom: 1.5rem;
+    }
+
+    .blog-article-title {
+      font-size: 1.8rem;
+    }
+
+    .blog-article-content {
+      font-size: 0.95rem;
+    }
+  }
+</style>
