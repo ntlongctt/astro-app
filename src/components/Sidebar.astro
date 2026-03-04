@@ -1,0 +1,232 @@
+---
+interface Props {
+  posts: any[];
+}
+
+const { posts } = Astro.props;
+
+// Extract unique categories
+const categories = new Map();
+posts.forEach(post => {
+  const category = post.data.category || 'General';
+  categories.set(category, (categories.get(category) || 0) + 1);
+});
+
+// Extract unique tags
+const tags = new Set();
+posts.forEach(post => {
+  if (post.data.tags) {
+    post.data.tags.forEach((tag: string) => tags.add(tag));
+  }
+});
+
+// Get latest 3 posts
+const latestPosts = posts
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 3);
+---
+
+<aside class="sidebar">
+  {/* Search Widget */}
+  <div class="widget">
+    <h4 class="widget-title">Search</h4>
+    <input 
+      type="text" 
+      class="search-input" 
+      placeholder="Type & Hit Enter..." 
+    />
+  </div>
+
+  {/* About Widget */}
+  <div class="widget">
+    <h4 class="widget-title">Hi, I Am John Doe</h4>
+    <p class="widget-about-text">
+      Welcome to my blog! I share insights and stories about web development, design, and technology.
+    </p>
+    <button class="widget-button">Read More</button>
+  </div>
+
+  {/* Categories Widget */}
+  {categories.size > 0 && (
+    <div class="widget">
+      <h4 class="widget-title">Categories</h4>
+      <ul class="widget-list">
+        {Array.from(categories.entries()).map(([category, count]) => (
+          <li class="widget-list-item">
+            <a href="#" class="widget-link">{category}</a>
+            <span class="widget-count">({count})</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {/* Latest Posts Widget */}
+  <div class="widget">
+    <h4 class="widget-title">Latest Posts</h4>
+    <ul class="widget-list">
+      {latestPosts.map((post) => (
+        <li class="widget-list-item">
+          <a href={`/blog/${post.slug}`} class="widget-link">
+            {post.data.title}
+          </a>
+          <span class="widget-date">
+            {new Date(post.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {/* Tags Widget */}
+  {tags.size > 0 && (
+    <div class="widget">
+      <h4 class="widget-title">Tags</h4>
+      <div class="widget-tags">
+        {Array.from(tags).map((tag) => (
+          <a href="#" class="widget-tag">{tag}</a>
+        ))}
+      </div>
+    </div>
+  )}
+</aside>
+
+<style>
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .widget {
+    background: var(--color-body);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+  }
+
+  .widget-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--color-primary);
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-light);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(206, 132, 96, 0.1);
+  }
+
+  .widget-about-text {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0 0 1rem 0;
+  }
+
+  .widget-button {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .widget-button:hover {
+    background: #b86f50;
+  }
+
+  .widget-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .widget-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+  }
+
+  .widget-link {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    flex: 1;
+  }
+
+  .widget-link:hover {
+    color: var(--color-primary);
+  }
+
+  .widget-count,
+  .widget-date {
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+    margin-left: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .widget-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .widget-tag {
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-light);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .widget-tag:hover {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      gap: 1.5rem;
+    }
+
+    .widget {
+      padding: 1rem;
+    }
+
+    .widget-title {
+      font-size: 1.1rem;
+    }
+  }
+</style>

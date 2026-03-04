@@ -4,6 +4,8 @@ description: Getting started with Astro and building fast, modern websites
 author: Jane Doe
 date: 2024-01-15
 image: https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=400&fit=crop
+category: Technology
+tags: [Astro, Web Development, Static Site Generation]
 ---
 
 Astro is a modern static site generator that makes it easy to build fast, content-focused websites. This post will walk you through the basics.

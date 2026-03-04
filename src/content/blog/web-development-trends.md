@@ -4,6 +4,8 @@ description: Exploring the latest trends shaping web development
 author: John Smith
 date: 2024-01-10
 image: https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=400&fit=crop
+category: Technology
+tags: [Trends, Web Development, AI, Performance]
 ---
 
 The web development landscape continues to evolve rapidly. Here are some key trends to watch in 2024 and beyond.

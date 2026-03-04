@@ -4,6 +4,8 @@ description: Best practices for creating responsive and accessible websites
 author: Alice Johnson
 date: 2024-01-05
 image: https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=400&fit=crop
+category: Design
+tags: [CSS, Responsive Design, Web Design, Best Practices]
 ---
 
 Responsive design is essential in today's multi-device world. Let's explore the best practices for creating websites that work beautifully on any screen size.

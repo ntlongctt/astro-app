@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import BlogPostCard from '../../components/BlogPostCard.astro';
+import Sidebar from '../../components/Sidebar.astro';
 import { getCollection } from 'astro:content';
 
 const posts = await getCollection('blog');
@@ -10,73 +11,104 @@ const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new D
 ---
 
 <Layout>
-  <div class="blog-container">
-    <header class="blog-header">
-      <h1 class="blog-title">Blog</h1>
-      <p class="blog-subtitle">Insights, stories, and thoughts about web development</p>
-    </header>
+  <div class="blog-page">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title">Blog</h1>
+        <p class="page-subtitle">Insights, stories, and thoughts about web development</p>
+      </div>
 
-    <div class="blog-grid">
-      {sortedPosts.map((post) => (
-        <BlogPostCard
-          id={post.slug}
-          title={post.data.title}
-          description={post.data.description}
-          author={post.data.author}
-          date={post.data.date.toISOString().split('T')[0]}
-          image={post.data.image}
-        />
-      ))}
+      <div class="blog-wrapper">
+        <div class="blog-main">
+          <div class="posts-grid">
+            {sortedPosts.map((post) => (
+              <BlogPostCard
+                id={post.slug}
+                title={post.data.title}
+                description={post.data.description}
+                author={post.data.author}
+                date={post.data.date.toISOString().split('T')[0]}
+                image={post.data.image}
+              />
+            ))}
+          </div>
+        </div>
+
+        <Sidebar posts={sortedPosts} />
+      </div>
     </div>
   </div>
 </Layout>
 
 <style>
-  .blog-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem 1rem;
+  .blog-page {
+    padding: 2rem 0;
+    background: var(--color-body);
   }
 
-  .blog-header {
+  .page-header {
     text-align: center;
     margin-bottom: 3rem;
+    padding: 2rem 0;
   }
 
-  .blog-title {
-    font-size: 3rem;
+  .page-title {
+    font-size: 2.5rem;
     margin: 0 0 0.5rem 0;
-    color: #1a1a1a;
+    color: var(--color-text-dark);
   }
 
-  .blog-subtitle {
-    font-size: 1.2rem;
-    color: #666;
+  .page-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text);
     margin: 0;
   }
 
-  .blog-grid {
+  .blog-wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .blog-wrapper {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .posts-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   @media (max-width: 768px) {
-    .blog-container {
-      padding: 1rem;
+    .blog-page {
+      padding: 1rem 0;
     }
 
-    .blog-title {
-      font-size: 2rem;
+    .page-header {
+      margin-bottom: 2rem;
+      padding: 1rem 0;
     }
 
-    .blog-subtitle {
+    .page-title {
+      font-size: 1.75rem;
+    }
+
+    .page-subtitle {
       font-size: 1rem;
     }
 
-    .blog-grid {
+    .posts-grid {
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 1rem;
     }
   }
 </style>
